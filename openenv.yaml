@@ -1,0 +1,47 @@
+name: office_task_env
+version: "1.0"
+description: Real-world office task simulation mini-game for RL agents
+entrypoint: env.py
+runtime:
+  language: python
+  python_version: "3.10+"
+tags:
+  - openenv
+  - customer-support
+  - office-ops
+  - reinforcement-learning
+
+observation_space:
+  current_text: string
+  step_count: integer
+  remaining_steps: integer
+  score: float
+
+action_space:
+  action_type: string
+  content: string
+
+reward_range: [0.0, 1.0]
+
+models:
+  observation: models.Observation
+  action: models.Action
+  reward: models.Reward
+
+tasks:
+  - name: easy
+    objective: Identify spam email accurately.
+    expected_actions:
+      - classify
+    keyword: spam
+  - name: medium
+    objective: Handle refund request with an appropriate response.
+    expected_actions:
+      - reply
+    keyword: refund
+  - name: hard
+    objective: Handle angry customer and escalate when required.
+    expected_actions:
+      - reply
+      - escalate
+    keyword: manager
